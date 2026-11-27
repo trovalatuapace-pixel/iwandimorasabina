@@ -24,11 +24,11 @@ export type BookingUnit = {
  * Finché mancano, per la camera resta solo il pulsante WhatsApp (prenotazione diretta).
  */
 const perRoomLinks: Record<string, { booking: string; airbnb: string }> = {
-  europa: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_EUROPA || "", airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_EUROPA || "" },
-  asia: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_ASIA || "", airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_ASIA || "" },
-  africa: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_AFRICA || "", airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_AFRICA || "" },
-  americhe: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_AMERICHE || "", airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_AMERICHE || "" },
-  oceania: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_OCEANIA || "", airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_OCEANIA || "" },
+  europa: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_EUROPA || contacts.bookingUrl, airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_EUROPA || "" },
+  asia: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_ASIA || contacts.bookingUrl, airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_ASIA || "" },
+  africa: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_AFRICA || contacts.bookingUrl, airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_AFRICA || "" },
+  americhe: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_AMERICHE || contacts.bookingUrl, airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_AMERICHE || "" },
+  oceania: { booking: process.env.NEXT_PUBLIC_BOOKING_URL_OCEANIA || contacts.bookingUrl, airbnb: process.env.NEXT_PUBLIC_AIRBNB_URL_OCEANIA || "" },
 };
 
 export const ROOM_SLUGS = rooms.map((r) => r.slug.it);
