@@ -17,7 +17,8 @@ import { useConsent } from "@/lib/consent";
  * - InitiateCheckout: clic verso Booking.com o Airbnb
  * - Lead: invio della richiesta di preventivo (vedi trackPixel in QuoteForm)
  */
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1089532997175807";
+import { META_PIXEL_ID } from "@/lib/meta";
+export { META_PIXEL_ID };
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -34,11 +35,43 @@ declare global {
   }
 }
 
-/** Invia un evento al Pixel, se è stato caricato (cioè solo con il consenso). */
-export function trackPixel(event: string, params?: Record<string, unknown>) {
+function newEventId() {
+  return window.crypto && "randomUUID" in window.crypto
+    ? window.crypto.randomUUID()
+    : `ev_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+}
+
+/**
+ * Invia un evento al Pixel, se è stato caricato (cioè solo con il consenso), e lo stesso evento
+ * alla Conversions API (/api/track) con lo stesso event_id, così Meta lo conta una volta sola.
+ * email e telefono (solo per Lead) viaggiano verso il nostro server, che li cifra prima di inviarli a Meta.
+ */
+export function trackPixel(
+  event: string,
+  params?: Record<string, unknown>,
+  user?: { email?: string; phone?: string }
+) {
   if (typeof window === "undefined" || !window.fbq) return;
-  if (params) window.fbq("track", event, params);
-  else window.fbq("track", event);
+  const eventID = newEventId();
+  window.fbq("track", event, params ?? {}, { eventID });
+  // Non blocca mai il clic e non genera errori se il server non risponde.
+  try {
+    void fetch("/api/track", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event,
+        eventId: eventID,
+        url: window.location.href,
+        contentName: typeof params?.content_name === "string" ? params.content_name : undefined,
+        email: user?.email,
+        phone: user?.phone,
+      }),
+    }).catch(() => {});
+  } catch {
+    /* tracciamento server non disponibile: resta il Pixel del browser */
+  }
 }
 
 function loadPixel() {

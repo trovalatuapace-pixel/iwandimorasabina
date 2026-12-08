@@ -63,7 +63,7 @@ export default function QuoteForm({ lang, whatsapp, email }: { lang: Lang; whats
     const url = whatsapp
       ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`
       : `mailto:${email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(text)}`;
-    trackPixel("Lead");
+    trackPixel("Lead", undefined, { email: g("email"), phone: g("phone") });
     window.open(url, "_blank", "noopener");
   }
 
