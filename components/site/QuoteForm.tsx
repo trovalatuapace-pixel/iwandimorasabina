@@ -30,8 +30,8 @@ function today(offset = 0) {
 }
 
 /**
- * Modulo "Chiedi un preventivo". Nessun backend: compone il messaggio e lo apre
- * su WhatsApp (se configurato) oppure nel programma email dell'ospite.
+ * Modulo "Chiedi un preventivo". Compone il messaggio e lo apre su WhatsApp (se configurato)
+ * oppure nel programma email dell'ospite; in più salva la richiesta nel CRM Notion (/api/richiesta).
  */
 export default function QuoteForm({ lang, whatsapp, email }: { lang: Lang; whatsapp: string; email: string }) {
   const t = ui[lang].quote;
@@ -63,6 +63,31 @@ export default function QuoteForm({ lang, whatsapp, email }: { lang: Lang; whats
     const url = whatsapp
       ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`
       : `mailto:${email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(text)}`;
+    // Salva la richiesta nel CRM (Notion). Non blocca mai l'apertura di WhatsApp/email.
+    try {
+      void fetch("/api/richiesta", {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: g("firstName"),
+          lastName: g("lastName"),
+          phone: g("phone"),
+          email: g("email"),
+          arrival: g("arrival"),
+          departure: g("departure"),
+          rooms: reqs
+            .map(
+              (r) =>
+                `${r.room === WHOLE_HOUSE_ID ? wholeHouse.name[lang] : r.room ? rooms.find((x) => x.slug.it === r.room)?.name[lang] : t.anyRoom} (${t.adults}: ${r.adults}, ${t.children}: ${r.children})`
+            )
+            .join("; "),
+          guests: reqs.reduce((n, r) => n + Number(r.adults) + Number(r.children), 0),
+          message: g("message"),
+          lang,
+        }),
+      }).catch(() => {});
+    } catch {}
     trackPixel("Lead", undefined, { email: g("email"), phone: g("phone") });
     window.open(url, "_blank", "noopener");
   }

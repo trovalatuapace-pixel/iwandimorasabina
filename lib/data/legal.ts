@@ -58,7 +58,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "3. Il modulo «Chiedi un preventivo»",
         p: [
-          "Il modulo non salva i dati sul sito: prepara il messaggio sul tuo dispositivo e lo apre in WhatsApp (o nel tuo programma di posta). I dati arrivano a noi solo quando premi «invia» nell'app. Da quel momento vengono trattati anche da WhatsApp (Meta) o dal tuo fornitore email secondo le loro informative.",
+          "Quando invii il modulo, i dati inseriti vengono salvati nel nostro elenco interno delle richieste (Notion) per poterti rispondere, e il messaggio viene preparato sul tuo dispositivo e aperto in WhatsApp (o nel tuo programma di posta). Da quando premi «invia» nell'app, i dati sono trattati anche da WhatsApp (Meta) o dal tuo fornitore email secondo le loro informative.",
         ],
       },
       {
@@ -84,6 +84,7 @@ const privacy: Record<Lang, LegalDoc> = {
         h: "6. A chi possono essere comunicati",
         ul: [
           "Vercel Inc. (fornitore di hosting del sito), che tratta i dati di navigazione come responsabile del trattamento.",
+          "Notion Labs, Inc. (elenco interno delle richieste di preventivo), come responsabile del trattamento.",
           "Autorità pubbliche quando richiesto dalla legge (Questura, Regione/ISTAT, Comune, Agenzia delle Entrate).",
           "Commercialista e consulenti, per gli adempimenti fiscali.",
           "Piattaforme che scegli tu: se prenoti tramite Booking.com o Airbnb, o ci scrivi su WhatsApp, queste aziende trattano i tuoi dati come titolari autonomi secondo le proprie informative.",
@@ -92,7 +93,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "7. Trasferimento fuori dall'Unione Europea",
         p: [
-          "Alcuni fornitori (Vercel, Meta/WhatsApp, Google) possono trattare dati negli Stati Uniti. Il trasferimento avviene sulla base della decisione di adeguatezza UE-USA (EU-U.S. Data Privacy Framework) o delle Clausole Contrattuali Standard approvate dalla Commissione Europea.",
+          "Alcuni fornitori (Vercel, Notion, Meta/WhatsApp, Google) possono trattare dati negli Stati Uniti. Il trasferimento avviene sulla base della decisione di adeguatezza UE-USA (EU-U.S. Data Privacy Framework) o delle Clausole Contrattuali Standard approvate dalla Commissione Europea.",
         ],
       },
       {
@@ -147,7 +148,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "3. The “Request a quote” form",
         p: [
-          "The form does not store any data on the website: it prepares the message on your device and opens it in WhatsApp (or your email app). We only receive the data when you press “send” in the app. From then on, it is also processed by WhatsApp (Meta) or your email provider under their own privacy policies.",
+          "When you submit the form, the details you entered are saved in our internal list of enquiries (Notion) so that we can reply to you, and the message is prepared on your device and opened in WhatsApp (or your email app). From the moment you press “send” in the app, the data is also processed by WhatsApp (Meta) or your email provider under their own privacy policies.",
         ],
       },
       {
@@ -173,6 +174,7 @@ const privacy: Record<Lang, LegalDoc> = {
         h: "6. Who may receive the data",
         ul: [
           "Vercel Inc. (website hosting provider), which processes browsing data as a data processor.",
+          "Notion Labs, Inc. (internal list of quote enquiries), as a data processor.",
           "Public authorities when required by law (police, Region/ISTAT, Municipality, Revenue Agency).",
           "Our accountant and advisers, for tax compliance.",
           "Platforms you choose: if you book via Booking.com or Airbnb, or message us on WhatsApp, these companies process your data as independent controllers under their own policies.",
@@ -181,7 +183,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "7. Transfers outside the European Union",
         p: [
-          "Some providers (Vercel, Meta/WhatsApp, Google) may process data in the United States. Such transfers rely on the EU-U.S. Data Privacy Framework adequacy decision or on the Standard Contractual Clauses approved by the European Commission.",
+          "Some providers (Vercel, Notion, Meta/WhatsApp, Google) may process data in the United States. Such transfers rely on the EU-U.S. Data Privacy Framework adequacy decision or on the Standard Contractual Clauses approved by the European Commission.",
         ],
       },
       {
@@ -236,7 +238,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "3. Das Formular „Angebot anfragen“",
         p: [
-          "Das Formular speichert keine Daten auf der Website: Es erstellt die Nachricht auf Ihrem Gerät und öffnet sie in WhatsApp (oder Ihrem E-Mail-Programm). Wir erhalten die Daten erst, wenn Sie in der App auf „Senden“ tippen. Ab dann werden sie auch von WhatsApp (Meta) bzw. Ihrem E-Mail-Anbieter nach deren Datenschutzbestimmungen verarbeitet.",
+          "Wenn Sie das Formular absenden, werden Ihre Angaben in unserer internen Anfragenliste (Notion) gespeichert, damit wir Ihnen antworten können; außerdem wird die Nachricht auf Ihrem Gerät erstellt und in WhatsApp (oder Ihrem E-Mail-Programm) geöffnet. Sobald Sie in der App auf „Senden“ tippen, werden die Daten auch von WhatsApp (Meta) bzw. Ihrem E-Mail-Anbieter nach deren Datenschutzbestimmungen verarbeitet.",
         ],
       },
       {
@@ -262,6 +264,7 @@ const privacy: Record<Lang, LegalDoc> = {
         h: "6. Empfänger",
         ul: [
           "Vercel Inc. (Hosting-Anbieter der Website) als Auftragsverarbeiter für die Nutzungsdaten.",
+          "Notion Labs, Inc. (interne Liste der Angebotsanfragen) als Auftragsverarbeiter.",
           "Behörden, soweit gesetzlich vorgeschrieben (Polizei, Region/ISTAT, Gemeinde, Finanzamt).",
           "Steuerberater und Berater für steuerliche Pflichten.",
           "Von Ihnen gewählte Plattformen: Wenn Sie über Booking.com oder Airbnb buchen oder uns per WhatsApp schreiben, verarbeiten diese Unternehmen Ihre Daten als eigenständige Verantwortliche nach ihren eigenen Bestimmungen.",
@@ -270,7 +273,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "7. Übermittlung in Drittländer",
         p: [
-          "Einige Anbieter (Vercel, Meta/WhatsApp, Google) können Daten in den USA verarbeiten. Grundlage ist der Angemessenheitsbeschluss zum EU-U.S. Data Privacy Framework oder die von der EU-Kommission genehmigten Standardvertragsklauseln.",
+          "Einige Anbieter (Vercel, Notion, Meta/WhatsApp, Google) können Daten in den USA verarbeiten. Grundlage ist der Angemessenheitsbeschluss zum EU-U.S. Data Privacy Framework oder die von der EU-Kommission genehmigten Standardvertragsklauseln.",
         ],
       },
       {
@@ -325,7 +328,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "3. Le formulaire « Demander un devis »",
         p: [
-          "Le formulaire n'enregistre aucune donnée sur le site : il prépare le message sur votre appareil et l'ouvre dans WhatsApp (ou votre messagerie). Nous ne recevons les données que lorsque vous appuyez sur « envoyer » dans l'application. Elles sont alors aussi traitées par WhatsApp (Meta) ou votre fournisseur e-mail selon leurs propres politiques.",
+          "Lorsque vous envoyez le formulaire, les informations saisies sont enregistrées dans notre liste interne de demandes (Notion) afin que nous puissions vous répondre, et le message est préparé sur votre appareil puis ouvert dans WhatsApp (ou votre messagerie). Dès que vous appuyez sur « envoyer » dans l'application, les données sont aussi traitées par WhatsApp (Meta) ou votre fournisseur e-mail selon leurs propres politiques.",
         ],
       },
       {
@@ -351,6 +354,7 @@ const privacy: Record<Lang, LegalDoc> = {
         h: "6. Destinataires",
         ul: [
           "Vercel Inc. (hébergeur du site), en tant que sous-traitant pour les données de navigation.",
+          "Notion Labs, Inc. (liste interne des demandes de devis), en tant que sous-traitant.",
           "Les autorités publiques lorsque la loi l'exige (police, Région/ISTAT, Commune, administration fiscale).",
           "Notre expert-comptable et nos conseillers, pour les obligations fiscales.",
           "Les plateformes que vous choisissez : si vous réservez via Booking.com ou Airbnb, ou nous écrivez sur WhatsApp, ces sociétés traitent vos données en tant que responsables indépendants selon leurs propres politiques.",
@@ -359,7 +363,7 @@ const privacy: Record<Lang, LegalDoc> = {
       {
         h: "7. Transferts hors de l'Union européenne",
         p: [
-          "Certains prestataires (Vercel, Meta/WhatsApp, Google) peuvent traiter des données aux États-Unis. Ces transferts reposent sur la décision d'adéquation EU-U.S. Data Privacy Framework ou sur les clauses contractuelles types approuvées par la Commission européenne.",
+          "Certains prestataires (Vercel, Notion, Meta/WhatsApp, Google) peuvent traiter des données aux États-Unis. Ces transferts reposent sur la décision d'adéquation EU-U.S. Data Privacy Framework ou sur les clauses contractuelles types approuvées par la Commission européenne.",
         ],
       },
       {
