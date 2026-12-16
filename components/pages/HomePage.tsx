@@ -35,6 +35,13 @@ const BANDS: Record<Lang, { spa: [string, string]; view: [string, string] }> = {
   },
 };
 
+const HERO_ALT: Record<Lang, string> = {
+  it: "Il salone con biliardo di Dimora Pangea, casa vacanze a Montopoli di Sabina",
+  en: "The living room with billiards at Dimora Pangea, holiday home in Montopoli di Sabina",
+  de: "Der Wohnbereich mit Billardtisch in der Dimora Pangea, Ferienhaus in Montopoli di Sabina",
+  fr: "Le salon avec billard de Dimora Pangea, maison de vacances à Montopoli di Sabina",
+};
+
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = content[lang].home;
   const c = content[lang].common;
@@ -49,7 +56,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/foto/living-biliardo-1.webp"
-          alt=""
+          alt={HERO_ALT[lang]}
           className="absolute inset-0 -z-30 h-full w-full object-cover"
           fetchPriority="high"
         />
@@ -69,8 +76,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
         />
         <div className="pointer-events-none mx-auto w-full max-w-6xl px-5 pt-24 sm:px-8">
           <LogoMark size={72} className="mb-6 animate-fade-in-up" />
-          <p className="section-eyebrow mb-5 animate-fade-in-up">{t.eyebrow}</p>
           <h1 className="animate-fade-in-up font-serif text-5xl leading-tight text-sabina-50 [animation-delay:100ms] sm:text-6xl md:text-7xl">
+            <span className="section-eyebrow mb-5 !flex">{t.eyebrow}</span>
             {t.title}
           </h1>
           <p className="mt-6 max-w-xl animate-fade-in-up font-sans text-lg leading-relaxed text-sabina-100/90 [animation-delay:200ms] sm:text-xl">

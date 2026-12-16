@@ -11,7 +11,7 @@ import { rooms, ROOM_PRICE, roomMaxGuests } from "@/lib/data/rooms";
 export default function StructuredData({ lang }: { lang: Lang }) {
   const t = content[lang].home;
   const amenities = ["Sauna", "Fitness center", "Hot tub", "Panoramic terrace", "Billiards", "Coffee machine", "Free Wi-Fi", "Bed linen and towels"];
-  const sameAs = [contacts.instagram, contacts.facebook, contacts.bookingUrl, contacts.airbnbUrl].filter(Boolean);
+  const sameAs = [contacts.instagram || "https://www.instagram.com/dimorapangea/", contacts.facebook, contacts.bookingUrl, contacts.airbnbUrl].filter(Boolean);
 
   const data = {
     "@context": "https://schema.org",
@@ -37,7 +37,7 @@ export default function StructuredData({ lang }: { lang: Lang }) {
       addressRegion: "RI",
       addressCountry: "IT",
     },
-    hasMap: "https://www.google.com/maps/search/?api=1&query=Via+Roma+33,+02034+Montopoli+di+Sabina+RI",
+    hasMap: "https://www.google.com/maps/search/?api=1&query=Via+Roma+33A,+02034+Montopoli+di+Sabina+RI",
     containedInPlace: { "@type": "Place", name: "Sabina, Lazio" },
     numberOfRooms: contacts.rooms,
     priceRange: "€180+",
@@ -60,7 +60,7 @@ export default function StructuredData({ lang }: { lang: Lang }) {
     maximumAttendeeCapacity: contacts.beds,
     checkinTime: "15:00",
     checkoutTime: "11:00",
-    petsAllowed: true,
+    petsAllowed: "On request",
     availableLanguage: ["Italian", "English", "German", "French"],
     amenityFeature: amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
     identifier: [
