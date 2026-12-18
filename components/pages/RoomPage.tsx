@@ -10,6 +10,7 @@ import { RoomArc } from "@/components/site/Logo";
 import PriceTag from "@/components/site/PriceTag";
 import { stayUi } from "@/lib/data/stay";
 import { BookingCta, Photo, Section, TextLink } from "@/components/site/ui";
+import RoomGallery from "@/components/site/RoomGallery";
 
 export default function RoomPage({ lang, room }: { lang: Lang; room: Room }) {
   const t = content[lang].room;
@@ -17,6 +18,7 @@ export default function RoomPage({ lang, room }: { lang: Lang; room: Room }) {
   const index = rooms.indexOf(room);
   const others = rooms.filter((r) => r !== room);
   const name = room.name[lang];
+  const allPhotos = Array.from(new Set([room.photo, ...(room.gallery ?? [])].filter(Boolean) as string[]));
 
   return (
     <Shell lang={lang} current="room" roomSlugIt={room.slug.it}>
@@ -55,7 +57,11 @@ export default function RoomPage({ lang, room }: { lang: Lang; room: Room }) {
       <Section tone="light">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <Photo label={c.photoSoon} gradient={room.gradient} src={room.photo} alt={name} className="aspect-[16/10]" />
+            {room.photo ? (
+              <RoomGallery photos={allPhotos} name={name} lang={lang} main />
+            ) : (
+              <Photo label={c.photoSoon} gradient={room.gradient} alt={name} className="aspect-[16/10]" />
+            )}
             <p className="mt-8 font-sans text-lg leading-relaxed text-sabina-100/85">
               {room.description[lang]}
             </p>
@@ -78,15 +84,15 @@ export default function RoomPage({ lang, room }: { lang: Lang; room: Room }) {
         </div>
 
         <p className="section-eyebrow mb-6 mt-16">{t.gallery}</p>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {room.gallery && room.gallery.length > 0
-            ? room.gallery.map((src, n) => (
-                <Photo key={src} label={name} src={src} alt={`${name} — ${n + 1}`} className="aspect-square" />
-              ))
-            : [1, 2, 3].map((n) => (
-                <Photo key={n} label={`${name} — ${n}`} gradient={room.gradient} className="aspect-square" />
-              ))}
-        </div>
+        {room.gallery && room.gallery.length > 0 ? (
+          <RoomGallery photos={allPhotos} shown={room.gallery} name={name} lang={lang} />
+        ) : (
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <Photo key={n} label={`${name} — ${n}`} gradient={room.gradient} className="aspect-square" />
+            ))}
+          </div>
+        )}
       </Section>
 
       <BookingCta
