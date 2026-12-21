@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const REVIEW_URL =
   process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ||
-  "https://www.google.com/maps/search/?api=1&query=Dimora+Pangea+Via+Roma+33A+Montopoli+di+Sabina";
+  "https://search.google.com/local/writereview?placeid=ChIJr9rTnJ4PLxMRgts5G8fH14Q";
 
 export default function Page() {
   return (
